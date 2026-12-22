@@ -25,3 +25,14 @@ En Vercel: importa este repositorio sin framework y sin comando de build. La ra�
 ## Próximos pasos
 
 Migrar a Astro con un archivo Markdown por proyecto y una página de caso de estudio para cada uno.
+
+## Saber qué empresa abrió el portfolio
+
+Manda a cada empresa un enlace distinto: `https://tu-dominio/?ref=nombre-empresa`.
+
+- El `ref` se normaliza (minúsculas, sin tildes, guiones, máx. 40 caracteres) y se guarda en `sessionStorage`.
+- Se envía a Vercel Web Analytics como página virtual: `/ref/empresa` al entrar y `/ref/empresa/proyectos`, `/ref/empresa/contacto`… al llegar a cada sección.
+- Todas se agrupan bajo la ruta `/ref/[empresa]` en el panel de Analytics.
+- Las visitas sin `ref` cuentan como `/` normal.
+
+Requiere activar **Analytics** en el proyecto de Vercel. Analytics no identifica personas: sabes que alguien abrió el enlace de esa empresa, no quién.

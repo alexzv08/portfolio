@@ -229,6 +229,33 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<!-- Analytics: ?ref=empresa -> páginas virtuales /ref/empresa/... en Vercel Web Analytics -->
+<script>
+(()=>{
+  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+  const norm=v=>(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40).replace(/-+$/,'');
+  let ref='';
+  try{
+    const q=new URLSearchParams(location.search);
+    ref=norm(q.get('ref'));
+    if(ref)sessionStorage.setItem('ref',ref);else ref=sessionStorage.getItem('ref')||'';
+    if(q.has('ref')){q.delete('ref');const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash)}
+  }catch(e){}
+  const send=(path,route)=>window.va('pageview',{path,route});
+  if(!ref){send('/','/');return}
+  send('/ref/'+ref,'/ref/[empresa]');
+  const seen=new Set();
+  addEventListener('DOMContentLoaded',()=>{
+    const io=new IntersectionObserver(es=>es.forEach(e=>{
+      const id=e.target.id;
+      if(e.isIntersecting&&!seen.has(id)){seen.add(id);io.unobserve(e.target);send('/ref/'+ref+'/'+id,'/ref/[empresa]/'+id)}
+    }),{rootMargin:'0px 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+  });
+})();
+</script>
+<script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
 </head>
 <body class="mode-puntos">
 <div class="progress" aria-hidden="true"></div>
